@@ -1,0 +1,43 @@
+name: Report a problem
+description: Something was hidden by mistake, or not hidden
+body:
+  - type: markdown
+    attributes:
+      value: Issues are public. Please leave out anything private, such as your account name.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What went wrong?
+      options:
+        - Shorts are still visible
+        - A video YouTube labels as AI is still visible
+        - Something was hidden or blurred by mistake
+        - YouTube looks broken or slow
+        - Something else
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Link to the video or page
+      placeholder: https://www.youtube.com/watch?v=…
+  - type: textarea
+    id: details
+    attributes:
+      label: What did you see, and what did you expect?
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Extension and Chrome version
+      description: Shown on chrome://extensions and chrome://version
+    validations:
+      required: true
+  - type: dropdown
+    id: signed-in
+    attributes:
+      label: Were you signed in to YouTube?
+      options:
+        - 'Yes'
+        - 'No'

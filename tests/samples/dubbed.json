@@ -1,0 +1,109 @@
+{
+  "contents": {
+    "twoColumnWatchNextResults": {
+      "results": {
+        "results": {
+          "contents": [
+            {
+              "videoPrimaryInfoRenderer": {
+                "title": {
+                  "runs": [
+                    {
+                      "text": "Sample dubbed video"
+                    }
+                  ]
+                },
+                "badges": [
+                  {
+                    "metadataBadgeRenderer": {
+                      "icon": {
+                        "iconType": "PERSON_RADAR_FILLED"
+                      },
+                      "style": "BADGE_STYLE_TYPE_SIMPLE",
+                      "label": "Auto-dubbed"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "videoSecondaryInfoRenderer": {
+                "owner": {
+                  "videoOwnerRenderer": {
+                    "title": {
+                      "runs": [
+                        {
+                          "text": "Sample Channel 3",
+                          "navigationEndpoint": {
+                            "browseEndpoint": {
+                              "browseId": "UCsample0000000000000003",
+                              "canonicalBaseUrl": "/@sample3"
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    "navigationEndpoint": {
+                      "browseEndpoint": {
+                        "browseId": "UCsample0000000000000003",
+                        "canonicalBaseUrl": "/@sample3"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "engagementPanels": [
+    {
+      "engagementPanelSectionListRenderer": {
+        "content": {
+          "structuredDescriptionContentRenderer": {
+            "items": [
+              {
+                "howThisWasMadeSectionViewModel": {
+                  "sectionTitle": {
+                    "content": "How this was made"
+                  },
+                  "bodyText": {
+                    "content": "Audio tracks for some languages were automatically generated. Learn more",
+                    "commandRuns": [
+                      {
+                        "startIndex": 62,
+                        "length": 10,
+                        "onTap": {
+                          "innertubeCommand": {
+                            "urlEndpoint": {
+                              "url": "//support.google.com/youtube/answer/15569972?hl=en",
+                              "target": "TARGET_NEW_WINDOW"
+                            }
+                          }
+                        }
+                      }
+                    ],
+                    "styleRuns": [
+                      {
+                        "startIndex": 62,
+                        "length": 10,
+                        "fontColor": 4278607828
+                      }
+                    ]
+                  },
+                  "bodyHeader": {
+                    "content": "Auto-dubbed"
+                  },
+                  "attributionText": {},
+                  "shouldRemoveBottomPadding": false
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

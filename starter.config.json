@@ -1,0 +1,8 @@
+{
+  "slug": "aivoid-tube",
+  "name": "AIvoid Tube",
+  "title": "AIvoid Tube: hide Shorts and AI-labelled videos on YouTube",
+  "description": "Hides Shorts and blurs videos that YouTube™ labels as made with AI. You see why, and can always undo it. Free and open source.",
+  "modules": ["popup", "options", "content", "storage", "ci"],
+  "site": "https://www.youtube.com"
+}

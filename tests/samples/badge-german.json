@@ -1,0 +1,112 @@
+{
+  "contents": {
+    "twoColumnWatchNextResults": {
+      "results": {
+        "results": {
+          "contents": [
+            {
+              "videoPrimaryInfoRenderer": {
+                "title": {
+                  "runs": [
+                    {
+                      "text": "Sample badge-german video"
+                    }
+                  ]
+                },
+                "badges": [
+                  {
+                    "metadataBadgeRenderer": {
+                      "icon": {
+                        "iconType": "INFO"
+                      },
+                      "style": "BADGE_STYLE_TYPE_SIMPLE",
+                      "label": "KI",
+                      "accessibilityData": {
+                        "label": "KI-Hinweis: Inhalt wurde mit KI erstellt"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "videoSecondaryInfoRenderer": {
+                "owner": {
+                  "videoOwnerRenderer": {
+                    "title": {
+                      "runs": [
+                        {
+                          "text": "Sample Channel 5",
+                          "navigationEndpoint": {
+                            "browseEndpoint": {
+                              "browseId": "UCsample0000000000000005",
+                              "canonicalBaseUrl": "/@sample5"
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    "navigationEndpoint": {
+                      "browseEndpoint": {
+                        "browseId": "UCsample0000000000000005",
+                        "canonicalBaseUrl": "/@sample5"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "engagementPanels": [
+    {
+      "engagementPanelSectionListRenderer": {
+        "content": {
+          "structuredDescriptionContentRenderer": {
+            "items": [
+              {
+                "howThisWasMadeSectionViewModel": {
+                  "sectionTitle": {
+                    "content": "Wie wurde dieser Inhalt erstellt?"
+                  },
+                  "bodyText": {
+                    "content": "Audioinhalte oder visuelle Inhalte wurden verändert oder vollständig mithilfe von KI generiert. Weitere Informationen",
+                    "commandRuns": [
+                      {
+                        "startIndex": 96,
+                        "length": 21,
+                        "onTap": {
+                          "innertubeCommand": {
+                            "urlEndpoint": {
+                              "url": "//support.google.com/youtube/answer/15447836?hl=de",
+                              "target": "TARGET_NEW_WINDOW"
+                            }
+                          }
+                        }
+                      }
+                    ],
+                    "styleRuns": [
+                      {
+                        "startIndex": 96,
+                        "length": 21,
+                        "fontColor": 4278607828
+                      }
+                    ]
+                  },
+                  "bodyHeader": {
+                    "content": "Mit KI erstellt"
+                  },
+                  "attributionText": {},
+                  "shouldRemoveBottomPadding": false
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "contents": {
+    "twoColumnWatchNextResults": {
+      "results": {
+        "results": {
+          "contents": [
+            {
+              "videoPrimaryInfoRenderer": {
+                "title": {
+                  "runs": [
+                    {
+                      "text": "Sample ordinary video"
+                    }
+                  ]
+                },
+                "superTitleIcon": {
+                  "iconType": "LOCATION_PIN"
+                }
+              }
+            },
+            {
+              "videoSecondaryInfoRenderer": {
+                "owner": {
+                  "videoOwnerRenderer": {
+                    "title": {
+                      "runs": [
+                        {
+                          "text": "Sample Channel 4",
+                          "navigationEndpoint": {
+                            "browseEndpoint": {
+                              "browseId": "UCsample0000000000000004",
+                              "canonicalBaseUrl": "/@sample4"
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    "navigationEndpoint": {
+                      "browseEndpoint": {
+                        "browseId": "UCsample0000000000000004",
+                        "canonicalBaseUrl": "/@sample4"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "engagementPanels": [
+    {
+      "engagementPanelSectionListRenderer": {
+        "content": {
+          "structuredDescriptionContentRenderer": {
+            "items": []
+          }
+        }
+      }
+    }
+  ]
+}

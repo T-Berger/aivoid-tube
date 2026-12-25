@@ -1,0 +1,49 @@
+@import 'tailwindcss' source('../');
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+}
+
+:root {
+  color-scheme: light dark;
+  --background: #fff;
+  --foreground: #191c36;
+  --primary: #5146df;
+  --primary-foreground: #fff;
+  --secondary: #eeedff;
+  --secondary-foreground: #473bc8;
+  --muted: #f5f6fb;
+  --muted-foreground: #60647b;
+  --border: #e3e5ef;
+  --destructive: #b42335;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #171828;
+    --foreground: #f5f5ff;
+    --primary: #afa7ff;
+    --primary-foreground: #191539;
+    --secondary: #302f50;
+    --secondary-foreground: #d3ceff;
+    --muted: #212235;
+    --muted-foreground: #b6b8ce;
+    --border: #363950;
+    --destructive: #ffabb7;
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-background font-sans text-sm text-foreground antialiased;
+  }
+}

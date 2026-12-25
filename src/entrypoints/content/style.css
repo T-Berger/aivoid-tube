@@ -1,0 +1,76 @@
+/* Everything here is switched by attributes the extension sets, so turning it off restores the page. */
+
+/* Shorts: whole shelves first, then single cards, then navigation. */
+html[data-asf-shorts]
+  :is(
+    ytd-reel-shelf-renderer,
+    ytd-rich-shelf-renderer[is-shorts],
+    grid-shelf-view-model:has(a[href^='/shorts/']),
+    ytd-rich-section-renderer:has(ytm-shorts-lockup-view-model),
+    ytd-shelf-renderer:has(ytm-shorts-lockup-view-model),
+    ytm-shorts-lockup-view-model-v2,
+    ytm-shorts-lockup-view-model,
+    ytd-reel-item-renderer,
+    ytd-rich-item-renderer:has(a[href^='/shorts/']),
+    ytd-video-renderer:has(a#thumbnail[href^='/shorts/']),
+    ytd-grid-video-renderer:has(a#thumbnail[href^='/shorts/']),
+    ytd-compact-video-renderer:has(a[href^='/shorts/']),
+    yt-lockup-view-model:has(a[href^='/shorts/']),
+    ytd-guide-entry-renderer:has(a[href^='/shorts']),
+    ytd-mini-guide-entry-renderer:has(a[href^='/shorts']),
+    yt-tab-shape[tab-title='Shorts']
+  ) {
+  display: none !important;
+}
+
+[data-asf='hide'] {
+  display: none !important;
+}
+
+[data-asf='blur'] {
+  position: relative !important;
+  clip-path: inset(0 round 12px) !important;
+}
+
+[data-asf='blur'] > :not(.asf-cover) {
+  filter: blur(18px) !important;
+}
+
+.asf-cover {
+  all: initial;
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  align-content: center;
+  justify-content: center;
+  gap: 8px 12px;
+  padding: 8px;
+  border-radius: 12px;
+  background: rgb(15 15 15 / 0.72);
+  cursor: default;
+}
+
+.asf-cover > * {
+  all: unset;
+  color: #fff;
+  font:
+    500 13px/1.4 Roboto,
+    system-ui,
+    sans-serif;
+}
+
+.asf-cover > button {
+  cursor: pointer;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: #fff;
+  color: #0f0f0f;
+}
+
+.asf-cover > button:focus-visible {
+  outline: 2px solid #afa7ff;
+  outline-offset: 2px;
+}

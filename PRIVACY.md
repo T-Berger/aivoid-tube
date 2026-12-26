@@ -1,33 +1,86 @@
-# Privacy and permissions
+# AI-Voided Tube privacy and permissions
 
-AIvoid Tube has no account, analytics, advertising or server of its own.
+Updated 26 December 2026
 
-## Page access
+**Check the name in Chrome’s extension settings.** Two builds use version 0.1.0.
+The [earlier GitHub release](https://github.com/T-Berger/aivoid-tube/releases/tag/v0.1.0)
+is called **AIvoid Tube**. The rest of this page describes the full **AI-Voided Tube**
+build, which has an Off, Blur and Hide control. The separate title-phrase filter is outside
+the scope of this policy.
 
-It runs only on `https://www.youtube.com`. It reads the video and channel links on the page so it
-can hide them. Its only other permission is `storage`.
+## If you use AIvoid Tube
 
-## What is sent
+The earlier release also checks video IDs with YouTube and stores settings, rules and recent
+results locally. Its lookups omit cookies but use browser defaults for redirects and referrers,
+so requests can follow redirects and may include information about the referring page.
+If you allowed incognito access, video IDs and lookup results from those tabs could be saved in
+the same profile. To remove saved checks, turn off automatic checks and open **Settings and rules**
+directly from the popup, then choose **Clear remembered videos**. Reload or close open YouTube
+tabs to clear results held in memory.
 
-Nothing is sent while the AI filter is off, with one exception: when you use the filter button to
-block or allow a channel, it asks YouTube once which channel the video belongs to.
+## AI-Voided Tube
 
-While the AI filter is on, it sends YouTube the IDs of videos on your screen to read their labels.
-These requests carry no cookies, so they are not tied to your YouTube account. As with any request,
-YouTube can see your IP address. Nothing is sent to anyone else.
+AI-Voided Tube filters what appears on desktop YouTube. The extension has no account system,
+analytics, advertising or developer-operated server.
 
-## What stays on the device
+## Page access and network requests
 
-- Your settings, blocked and allowed channels, and hidden videos, until you remove them.
-- The label and channel of each checked video, for 7 days without a label or 30 days with one, and
-  5,000 videos at most. This list includes videos that only appeared on your screen. You can clear
-  it under **Settings and rules**.
+The content script runs only in the top-level page at `https://www.youtube.com/*`. It reads video
+and channel links, titles, bylines and page metadata to hide Shorts, apply your rules and show
+counts. YouTube can observe changes to the page, including which cards are hidden or blurred.
 
-Removing the extension deletes all of it.
+With **Hide Shorts** on, a Shorts video opens in the regular player using its video ID.
+Extra link parameters are dropped. A Shorts address without a video ID goes to Home.
+With Shorts visible, the Shorts player can advance automatically past filtered videos,
+including in Blur mode. After five consecutive skips it stops skipping until you choose
+**Keep skipping** or leave the Shorts player. These player actions and page navigations
+use your normal YouTube session.
 
-## Chrome Web Store rules
+- Hiding Shorts cards or individual video cards requires no extra lookup.
+- **Block channel** and **Always allow channel** can send the selected video ID to YouTube to
+  identify its creators, even when automatic AI checks are off.
+- The **AI-labelled videos** setting is off by default. If you turn it on, AI-Voided Tube automatically
+  checks visible videos and playing Shorts. These include recommendations you never play.
+  Turn it off in the popup to stop automatic checks.
 
-AIvoid Tube's use of the information described here follows the
+These checks send the video ID and YouTube web client information (version and fixed English/US
+locale) to YouTube’s internal watch endpoint over HTTPS. They omit cookies and the referring
+page URL and reject redirects. With automatic checks off, channel rules can still use
+previously saved results and information visible on the page.
+YouTube still receives your IP address and normal network information and may be able to associate
+requests with you. See [Google’s privacy policy](https://policies.google.com/privacy).
+The extension sends no data to the developer or other services.
+
+## What stays in Chrome
+
+The `storage` permission saves the following in the local browser profile, without Chrome Sync.
+
+- Your settings, whether you acknowledged the AI notice, and times for pausing requests and
+  cleaning up saved results.
+- Your channel rules (ID, name and handle) and hidden videos (ID and title). Remove individual
+  rules in **Rules**. Use **Undo** to restore the most recently removed rule.
+- Checked video IDs, labels, channel details and lookup times. A new page reuses saved results for
+  7 days without a label or 30 days with one. Cleanup runs on a YouTube page load at most once a
+  day. It discards expired results and keeps up to 5,000 of the newest valid entries. More entries
+  can accumulate between cleanups, and expired entries can remain on disk until the next cleanup.
+
+Use **Rules → Settings and rules → Clear remembered videos** to delete saved checks. This leaves your
+rules intact. Open tabs can retain results in memory until you reload or close them. Turn off AI
+filtering before clearing to prevent new automatic checks. If you allow incognito use, new
+lookup results from incognito tabs are not saved to disk. Explicit rule and setting changes
+still affect your profile.
+
+Removing AI-Voided Tube deletes its Chrome extension storage. It does not erase browser history
+or data YouTube may retain.
+
+## Limited Use
+
+AI-Voided Tube’s use of the information described here follows the
 [Chrome Web Store User Data Policy](https://developer.chrome.com/docs/webstore/program-policies/limited-use),
-including the Limited Use requirements. It is used only for the features above. It is never sold, used
-for advertising or read by people.
+including the Limited Use requirements. The extension uses this data only to filter videos and
+manage your choices. The developer does not sell it, use it for advertising or read it.
+
+## Privacy questions
+
+For general questions, use the [project issue tracker](https://github.com/T-Berger/aivoid-tube/issues).
+Issues are public. Keep personal details, private links, viewing history and credentials out of reports.

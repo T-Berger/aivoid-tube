@@ -2,7 +2,7 @@
 
 Updated 26 December 2026
 
-**Check the name in Chrome’s extension settings.** Two builds use version 0.1.0.
+**Check the name in Chrome’s extension settings.** Several builds use version 0.1.0.
 The [earlier GitHub release](https://github.com/T-Berger/aivoid-tube/releases/tag/v0.1.0)
 is called **AIvoid Tube**. The rest of this page describes the full **AI-Voided Tube**
 build, which has an Off, Blur and Hide control. The separate title-phrase filter is outside
@@ -29,6 +29,12 @@ The content script runs only in the top-level page at `https://www.youtube.com/*
 and channel links, titles, bylines and page metadata to hide Shorts, apply your rules and show
 counts. YouTube can observe changes to the page, including which cards are hidden or blurred.
 
+The extension uses pointer position, focus, scrolling, clicks and the Escape key locally to show
+and dismiss video controls, apply your choices and handle Shorts links. It does not record or
+send a log of these interactions. Choosing a rule can save the video or channel you selected.
+Channel names and handles can identify individual creators. Some actions also make the YouTube
+requests described below.
+
 With **Hide Shorts** on, a Shorts video opens in the regular player using its video ID.
 Extra link parameters are dropped. A Shorts address without a video ID goes to Home.
 With Shorts visible, the Shorts player can advance automatically past filtered videos,
@@ -41,7 +47,14 @@ use your normal YouTube session.
   identify its creators, even when automatic AI checks are off.
 - The **AI-labelled videos** setting is off by default. If you turn it on, AI-Voided Tube automatically
   checks visible videos and playing Shorts. These include recommendations you never play.
-  Turn it off in the popup to stop automatic checks.
+- **Hide affiliate videos** and **Hide paid promotions** are optional and off by default.
+  If your popup has these switches, enabling either one also checks visible videos and playing
+  Shorts, even when AI filtering is off. The extension looks for commission and sponsorship
+  disclosures in the video's badges and description. It uses the same lookup as the AI filter.
+  Older results without disclosure information may need a new lookup.
+
+To stop automatic checks, choose **Off** for AI-labelled videos and turn off both disclosure
+switches if present. **Hide Shorts** can stay on.
 
 These checks send the video ID and YouTube web client information (version and fixed English/US
 locale) to YouTube’s internal watch endpoint over HTTPS. They omit cookies and the referring
@@ -55,18 +68,20 @@ The extension sends no data to the developer or other services.
 
 The `storage` permission saves the following in the local browser profile, without Chrome Sync.
 
-- Your settings, whether you acknowledged the AI notice, and times for pausing requests and
+- Your settings, whether you acknowledged the AI and disclosure notices, and times for pausing requests and
   cleaning up saved results.
 - Your channel rules (ID, name and handle) and hidden videos (ID and title). Remove individual
   rules in **Rules**. Use **Undo** to restore the most recently removed rule.
-- Checked video IDs, labels, channel details and lookup times. A new page reuses saved results for
-  7 days without a label or 30 days with one. Cleanup runs on a YouTube page load at most once a
-  day. It discards expired results and keeps up to 5,000 of the newest valid entries. More entries
+- Checked video IDs, labels, channel details and lookup times. If either disclosure switch is on,
+  this includes whether each type of disclosure matched. The extension does not save descriptions.
+  A new page reuses saved results for 7 days without an AI label or 30 days with one.
+  Cleanup runs on a YouTube page load at most once a day. It discards expired results and
+  keeps up to 5,000 of the newest valid entries. More entries
   can accumulate between cleanups, and expired entries can remain on disk until the next cleanup.
 
 Use **Rules → Settings and rules → Clear remembered videos** to delete saved checks. This leaves your
-rules intact. Open tabs can retain results in memory until you reload or close them. Turn off AI
-filtering before clearing to prevent new automatic checks. If you allow incognito use, new
+rules intact. Open tabs can retain results in memory until you reload or close them. Turn off all
+three automatic filters before clearing to prevent new checks. If you allow incognito use, new
 lookup results from incognito tabs are not saved to disk. Explicit rule and setting changes
 still affect your profile.
 
